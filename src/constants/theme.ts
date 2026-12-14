@@ -9,22 +9,54 @@ import { Platform } from 'react-native';
 
 export const Colors = {
   light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
+    text: '#181D19',
+    textSecondary: '#46524A',
+    background: '#F6FBF6',
+    surface: '#FFFFFF',
+    backgroundElement: '#E8F0E9',
+    backgroundSelected: '#D9EDE0',
+    outline: '#68756B',
+    outlineVariant: '#C4D0C6',
+    primary: '#23644A',
+    onPrimary: '#FFFFFF',
+    primaryContainer: '#B5F0D0',
+    onPrimaryContainer: '#093726',
+    secondaryContainer: '#D9EDE0',
+    onSecondaryContainer: '#253E31',
+    tertiaryContainer: '#F7E5BC',
+    onTertiaryContainer: '#523F16',
+    error: '#BA1A1A',
+    onError: '#FFFFFF',
+    errorContainer: '#FFDAD6',
+    onErrorContainer: '#410002',
   },
   dark: {
-    text: '#ffffff',
+    text: '#E4EBE5',
+    textSecondary: '#B9C9BE',
     background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
+    surface: '#171D19',
+    backgroundElement: '#252E28',
+    backgroundSelected: '#344B3E',
+    outline: '#8C9C91',
+    outlineVariant: '#414E45',
+    primary: '#99D4B5',
+    onPrimary: '#073826',
+    primaryContainer: '#1C503C',
+    onPrimaryContainer: '#B6F0D0',
+    secondaryContainer: '#344B3E',
+    onSecondaryContainer: '#D4E8DA',
+    tertiaryContainer: '#554623',
+    onTertiaryContainer: '#F4E1AD',
+    error: '#FFB4AB',
+    onError: '#690005',
+    errorContainer: '#93000A',
+    onErrorContainer: '#FFDAD6',
   },
 } as const;
 
-export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
+export type ThemeScheme = keyof typeof Colors;
+export type ThemeColor = keyof typeof Colors.light;
+export type ThemePalette = Record<ThemeColor, string>;
 
 export const Fonts = Platform.select({
   ios: {
