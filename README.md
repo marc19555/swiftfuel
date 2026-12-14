@@ -1,56 +1,49 @@
-# Welcome to your Expo app 👋
+# SwiftFuel
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+SwiftFuel est une application mobile de suivi de consommation développée avec React Native et Expo SDK 58. Elle permet d’enregistrer ses pleins, de calculer sa consommation et son coût aux 100 km, et de consulter les prix de l’E85 dans le Bas-Rhin.
 
-## Get started
+## Installation
 
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+Installez Git et Node.js 22.13 ou une version plus récente compatible avec Expo SDK 58. Ouvrez ensuite un terminal et lancez les commandes suivantes. [Prérequis Expo SDK 58](https://docs.expo.dev/versions/v58.0.0/)
 
 ```bash
-npm run reset-project
+git clone https://github.com/marc19555/swiftfuel.git
+cd swiftfuel
+npm ci
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+**Aucune clé API ni aucun fichier `.env` ne sont nécessaires.** SwiftFuel consulte les données publiques du ministère de l’Économie pour les prix et les données OpenStreetMap via Overpass pour les enseignes. Il faut une connexion Internet pour charger les prix des stations. Les pleins sont enregistrés sur l’appareil.
 
-### Other setup steps
+### Android
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+Installez Android Studio, le SDK Android et un JDK 17. Activez le **débogage USB** dans les options développeur du téléphone, branchez-le à l’ordinateur et acceptez l’autorisation de débogage. [Configuration Android avec Expo](https://docs.expo.dev/get-started/set-up-your-environment/?platform=android&device=physical&mode=development-build&buildEnv=local)
 
-## Learn more
+```bash
+npx expo run:android --device
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+Sélectionnez le téléphone. La commande compile et installe SwiftFuel, puis démarre Metro, le serveur de développement.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### iPhone depuis un Mac
 
-## Join the community
+Installez Xcode 26.4 ou une version ultérieure et CocoaPods. Sur un iPhone sous iOS 16.4 ou une version ultérieure, autorisez le Mac et activez le **Mode développeur**. Ajoutez votre compte Apple dans Xcode et sélectionnez votre équipe de signature si Xcode vous le demande. [Configuration iOS avec Expo](https://docs.expo.dev/get-started/set-up-your-environment/?platform=ios&device=physical&mode=development-build&buildEnv=local)
 
-Join our community of developers creating universal apps.
+```bash
+npx expo run:ios --device
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Sélectionnez l’iPhone. La commande génère le projet iOS à la première compilation, installe SwiftFuel et démarre Metro.
+
+### Relancer SwiftFuel après la première installation
+
+Depuis le dossier du projet, démarrez Metro, puis ouvrez **SwiftFuel** sur le téléphone. Pour se connecter en Wi-Fi, le téléphone et l’ordinateur doivent être sur le même réseau.
+
+```bash
+npx expo start --dev-client
+```
+
+## Reconnaissance de texte sur les photos
+
+**Pour scanner un ticket, photographier une pompe ou lire le compteur, ouvrez le build de développement de SwiftFuel installé sur le téléphone.** Les commandes de compilation ci-dessus incluent le module natif Google ML Kit. Expo Go ne contient pas ce module. Le serveur Expo sert le code JavaScript au build installé sur le téléphone. [Builds de développement Expo](https://docs.expo.dev/develop/development-builds/introduction/)
+
+Dans **Consommation → Ajouter un plein**, utilisez **Photographier la pompe** pour lire le volume et le montant d’un ticket ou de l’afficheur de la pompe. Utilisez **Photographier le compteur** pour lire le kilométrage. Vérifiez les champs préremplis avant d’enregistrer. ML Kit effectue la lecture sur l’appareil et ne demande aucune clé API.
